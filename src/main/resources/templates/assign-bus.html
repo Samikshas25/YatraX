@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Assign Bus</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#f4f4f4;
+        }
+
+        .container{
+            width:500px;
+            margin:auto;
+            margin-top:40px;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0px 0px 10px gray;
+        }
+
+        h2{
+            text-align:center;
+            color:#0d6efd;
+        }
+
+        select{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            margin-bottom:20px;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:#198754;
+            color:white;
+            border:none;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#157347;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Assign Bus</h2>
+
+    <form th:action="@{/saveAssignment}" th:object="${assignment}" method="post">
+
+        <label>Select Bus</label>
+
+        <select th:field="*{bus}">
+            <option value="">--Select Bus--</option>
+
+            <option th:each="bus : ${buses}"
+                    th:value="${bus.id}"
+                    th:text="${bus.busNumber + ' - ' + bus.busName}">
+            </option>
+
+        </select>
+
+        <label>Select Driver</label>
+
+        <select th:field="*{driver}">
+
+            <option value="">--Select Driver--</option>
+
+            <option th:each="driver : ${drivers}"
+                    th:value="${driver.id}"
+                    th:text="${driver.driverName}">
+            </option>
+
+        </select>
+
+        <label>Select Route</label>
+
+        <select th:field="*{route}">
+
+            <option value="">--Select Route--</option>
+
+            <option th:each="route : ${routes}"
+                    th:value="${route.id}"
+                    th:text="${route.routeName}">
+            </option>
+
+        </select>
+
+        <button type="submit">
+
+            Assign Bus
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

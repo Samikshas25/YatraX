@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Booking List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        table {
+            width: 95%;
+            margin: 25px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        a {
+            display: block;
+            width: fit-content;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>All Ticket Bookings</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Passenger</th>
+        <th>Email</th>
+        <th>Journey Date</th>
+        <th>Seats</th>
+        <th>Fare</th>
+        <th>Payment</th>
+        <th>Status</th>
+        <th>Details</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:if="${#lists.isEmpty(bookings)}">
+        <td colspan="9">No bookings available.</td>
+    </tr>
+
+    <tr th:each="booking : ${bookings}">
+        <td th:text="${booking.id}"></td>
+        <td th:text="${booking.passengerName}"></td>
+        <td th:text="${booking.passengerEmail}"></td>
+        <td th:text="${booking.journeyDate}"></td>
+        <td th:text="${booking.seatsBooked}"></td>
+        <td th:text="${booking.fare}"></td>
+        <td th:text="${booking.paymentStatus}"></td>
+        <td th:text="${booking.status}"></td>
+        <td>
+            <a th:href="@{/booking/{id}(id=${booking.id})}">
+                View
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<a th:href="@{/booking}">Create New Booking</a>
+<a th:href="@{/dashboard}">Back to Dashboard</a>
+
+</body>
+</html>

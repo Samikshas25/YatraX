@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Booking Details</title>
+</head>
+<body>
+
+<h2>Booking Details</h2>
+
+<p>Booking ID: <span th:text="${booking.id}"></span></p>
+<p>Passenger: <span th:text="${booking.passengerName}"></span></p>
+<p>Email: <span th:text="${booking.passengerEmail}"></span></p>
+<p>Phone: <span th:text="${booking.passengerPhone}"></span></p>
+<p>Journey Date: <span th:text="${booking.journeyDate}"></span></p>
+<p>Seats: <span th:text="${booking.seatsBooked}"></span></p>
+<p>Total Fare: <span th:text="${booking.fare}"></span></p>
+<p>Payment Method: <span th:text="${booking.paymentMethod}"></span></p>
+<p>Payment Status: <span th:text="${booking.paymentStatus}"></span></p>
+<p>Booking Status: <span th:text="${booking.status}"></span></p>
+
+<a th:href="@{/booking-list}">Back to Bookings</a>
+
+</body>
+</html>

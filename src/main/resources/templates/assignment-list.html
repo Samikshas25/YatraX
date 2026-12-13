@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <title>Bus Assignments</title>
+
+    <style>
+
+        body{
+
+            font-family:Arial;
+
+            background:#f5f5f5;
+
+        }
+
+        .container{
+
+            width:90%;
+
+            margin:auto;
+
+            margin-top:40px;
+
+        }
+
+        table{
+
+            width:100%;
+
+            border-collapse:collapse;
+
+            background:white;
+
+        }
+
+        th{
+
+            background:#0d6efd;
+
+            color:white;
+
+            padding:12px;
+
+        }
+
+        td{
+
+            padding:12px;
+
+            border:1px solid #ddd;
+
+            text-align:center;
+
+        }
+
+        a{
+
+            text-decoration:none;
+
+            background:#198754;
+
+            color:white;
+
+            padding:8px 15px;
+
+            border-radius:5px;
+
+        }
+
+        .delete{
+
+            background:red;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2 align="center">Bus Assignments</h2>
+
+    <a href="/assignBus">New Assignment</a>
+
+    <br><br>
+
+    <table>
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Bus</th>
+
+            <th>Driver</th>
+
+            <th>Route</th>
+
+            <th>Action</th>
+
+        </tr>
+
+        <tr th:each="assignment : ${assignments}">
+
+            <td th:text="${assignment.id}"></td>
+
+            <td th:text="${assignment.bus.busName}"></td>
+
+            <td th:text="${assignment.driver.driverName}"></td>
+
+            <td th:text="${assignment.route.routeName}"></td>
+
+            <td>
+
+                <a class="delete"
+                   th:href="@{/deleteAssignment/{id}(id=${assignment.id})}">
+
+                    Delete
+
+                </a>
+
+            </td>
+
+        </tr>
+
+    </table>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px 12px;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, .1);
+        }
+
+        .success-icon {
+            font-size: 55px;
+            text-align: center;
+            color: #198754;
+        }
+
+        h1 {
+            color: #198754;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .message {
+            text-align: center;
+            color: #555;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .ticket {
+            border: 1px dashed #0d6efd;
+            border-radius: 10px;
+            padding: 20px;
+            background: #f8fbff;
+        }
+
+        .ticket h2 {
+            text-align: center;
+            color: #0d6efd;
+            margin-top: 0;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 11px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .detail span:first-child {
+            color: #666;
+        }
+
+        .detail span:last-child {
+            font-weight: bold;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 7px;
+            background: #d1e7dd;
+            color: #0f5132;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fff3cd;
+            color: #664d03;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            color: white;
+            padding: 13px 18px;
+            border-radius: 7px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .download {
+            background: #198754;
+        }
+
+        .dashboard {
+            background: #0d6efd;
+        }
+
+        .btn:hover {
+            opacity: .9;
+        }
+
+        .note {
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+            margin-top: 20px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 20px;
+            }
+
+            .detail {
+                font-size: 14px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="success-icon">✓</div>
+
+    <h1>Booking Successful!</h1>
+
+    <p class="message">
+        Your ticket has been generated successfully.
+        Please download your e-ticket and keep it for your journey.
+    </p>
+
+    <div class="ticket">
+        <h2>🚌 Your E-Ticket</h2>
+
+        <div class="detail">
+            <span>Ticket Number</span>
+            <span th:text="${ticket.ticketNumber}">SPT-00000000</span>
+        </div>
+
+        <div class="detail">
+            <span>Passenger Name</span>
+            <span th:text="${ticket.booking.passengerName}">Passenger</span>
+        </div>
+
+        <div class="detail">
+            <span>Bus Number</span>
+            <span th:text="${ticket.booking.bus.busNumber}">BUS-001</span>
+        </div>
+
+        <div class="detail">
+            <span>Route</span>
+            <span th:text="${ticket.booking.route.source + ' to ' +
+                ticket.booking.route.destination}">
+                Source to Destination
+            </span>
+        </div>
+
+        <div class="detail">
+            <span>Journey Date</span>
+            <span th:text="${ticket.booking.journeyDate}">Date</span>
+        </div>
+
+        <div class="detail">
+            <span>Seats Booked</span>
+            <span th:text="${ticket.booking.seatsBooked}">1</span>
+        </div>
+
+        <div class="detail">
+            <span>Total Fare</span>
+            <span th:text="'₹' + ${ticket.fare}">₹0.00</span>
+        </div>
+
+        <div class="detail">
+            <span>Payment Method</span>
+            <span th:text="${ticket.booking.paymentMethod}">UPI</span>
+        </div>
+
+        <div class="detail">
+            <span>Payment Status</span>
+            <span th:text="${ticket.booking.paymentStatus}">PENDING</span>
+        </div>
+
+        <div class="status"
+             th:if="${ticket.booking.paymentStatus == 'PAY_ON_BOARD'}">
+            Booking confirmed. Payment is due on board.
+        </div>
+
+        <div class="status pending"
+             th:if="${ticket.booking.paymentStatus == 'PENDING'}">
+            Booking recorded. Online payment is pending.
+        </div>
+    </div>
+
+    <div class="actions">
+        <a class="btn download"
+           th:href="@{/ticket/pdf/{id}(id=${ticket.id})}">
+            ⬇ Download Ticket PDF
+        </a>
+
+        <a class="btn dashboard" th:href="@{/dashboard}">
+            Go to Dashboard
+        </a>
+    </div>
+
+    <p class="note">
+        Your PDF ticket includes a QR code and booking details.
+        Online payment is not collected by this demo module.
+    </p>
+
+</div>
+
+</body>
+</html>
